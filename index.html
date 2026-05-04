@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makan Bergizi Gratis (MBG)</title>
+    <style>
+        /* CSS Dasar & Styling */
+        :root {
+            --primary: #2E8B57; /* Sea Green */
+            --secondary: #FF9800; /* Orange */
+            --bg-light: #f9fbf9;
+            --text-dark: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, rgba(46,139,87,0.9), rgba(60,179,113,0.9)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid Cards untuk Komponen Gizi */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Interaktivitas JavaScript */
+        .interactive-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #e68a00;
+            transform: scale(1.05);
+        }
+
+        #kalkulator-hasil {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            text-align: left;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Makan Bergizi Gratis (MBG)</h1>
+        <p>Membangun generasi cerdas dan sehat melalui pemenuhan gizi seimbang setiap hari.</p>
+    </header>
+
+    <div class="container">
+        <!-- Section Tentang -->
+        <h2 class="section-title">Mengapa MBG Penting?</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: #555;">
+            Program Makan Bergizi Gratis dirancang untuk memastikan setiap individu mendapatkan akses ke nutrisi makro dan mikro yang esensial. Hal ini terbukti mampu menekan angka stunting, meningkatkan fokus belajar, dan menjaga imunitas komunitas.
+        </p>
+
+        <!-- Section Komponen Gizi -->
+        <h2 class="section-title">Standar Piring Makanku</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🍚 Karbohidrat</h3>
+                <p>Sumber energi utama. Porsinya sekitar 1/3 dari isi piring. Bisa berupa nasi, kentang, jagung, atau umbi-umbian.</p>
+            </div>
+            <div class="card">
+                <h3>🐟 Protein</h3>
+                <p>Membangun dan memperbaiki jaringan tubuh. Terdiri dari protein hewani (ikan, telur, ayam) dan nabati (tahu, tempe).</p>
+            </div>
+            <div class="card">
+                <h3>🥬 Sayuran</h3>
+                <p>Kaya akan vitamin, mineral, dan serat. Porsinya idealnya sama dengan porsi karbohidrat (1/3 piring).</p>
+            </div>
+            <div class="card">
+                <h3>🍎 Buah-buahan</h3>
+                <p>Sumber antioksidan dan vitamin alami. Lengkapi porsi makan dengan buah segar setiap hari.</p>
+            </div>
+        </div>
+
+        <!-- Section Interaktif (JavaScript) -->
+        <div class="interactive-section">
+            <h2>Cek Fakta Gizi Hari Ini!</h2>
+            <p style="margin-bottom: 20px; color: #666;">Klik tombol di bawah untuk melihat ringkasan kalori ideal untuk pelajar.</p>
+            
+            <button class="btn" onclick="tampilkanFakta()">Tampilkan Fakta Gizi</button>
+            
+            <div id="kalkulator-hasil">
+                <h3 style="color: var(--primary);">💡 Fakta Gizi Harian:</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Rata-rata kebutuhan energi pelajar adalah <b>2.000 - 2.500 kkal</b> per hari.</li>
+                    <li>Satu porsi MBG idealnya menyumbang sekitar <b>600 - 800 kkal</b> (sekitar 30% dari kebutuhan harian).</li>
+                    <li>Kecukupan gizi ini secara langsung berdampak pada peningkatan fungsi kognitif otak!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Inisiatif Makan Bergizi Gratis. Dedikasi untuk Gizi Komunitas.</p>
+    </footer>
+
+    <!-- JavaScript Dasar -->
+    <script>
+        function tampilkanFakta() {
+            // Mengambil elemen berdasarkan ID
+            const hasilBox = document.getElementById("kalkulator-hasil");
+            const tombol = document.querySelector(".btn");
+
+            // Logika Toggle sederhana
+            if (hasilBox.style.display === "none" || hasilBox.style.display === "") {
+                hasilBox.style.display = "block";
+                tombol.innerText = "Sembunyikan Fakta";
+                tombol.style.backgroundColor = "#d32f2f"; // Ubah ke warna merah
+            } else {
+                hasilBox.style.display = "none";
+                tombol.innerText = "Tampilkan Fakta Gizi";
+                tombol.style.backgroundColor = "var(--secondary)"; // Kembali ke oranye
+            }
+        }
+    </script>
+</body>
+</html>
